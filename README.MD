@@ -175,7 +175,7 @@ A: 确保：
 ## 技术支持
 
 - Email: chenl@opera.com
-- 文档: [Opera Ads iOS SDK 文档]
+- 文档: [Opera Ads iOS SDK 文档](https://doc.oa.opera.com/publisher/app/sdk/ios/)
 - 问题反馈: [GitHub Issues](https://github.com/operaads/IronSourceOperaSDKAdapter/issues)
 
 ## 许可证
