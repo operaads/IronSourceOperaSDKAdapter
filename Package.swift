@@ -3,7 +3,7 @@
 // IronSourceOperaSDKAdapter 的 Swift Package Manager 配置
 //
 // 版本号规则：SPM 只支持三段语义化版本，适配器版本 A.B.C.D 映射为 SPM 版本 A.B.(C×100+D)，
-// 例如 2.16.1.0 -> 2.16.100、2.16.0.1 -> 2.16.1。四段 tag 仍供 CocoaPods 使用。
+// 例如 2.16.1.1 -> 2.16.101、2.17.0.0 -> 2.17.0。四段 tag 仍供 CocoaPods 使用。
 //
 // 适配器为静态库，由聚合平台在运行时按类名加载，集成方需在 Other Linker Flags 中添加 -ObjC。
 

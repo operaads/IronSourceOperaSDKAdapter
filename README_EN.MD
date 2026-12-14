@@ -29,7 +29,7 @@ Change both `OpAdxSdk` and this adapter in your `Podfile` to a git URL + tag:
 
 # After (from GitHub):
 pod 'OpAdxSdk', :git => 'https://github.com/operaads/iOS-sdk.git', :tag => '2.16.1'
-pod 'IronSourceOperaSDKAdapter', :git => 'https://github.com/operaads/IronSourceOperaSDKAdapter.git', :tag => '2.16.1.0'
+pod 'IronSourceOperaSDKAdapter', :git => 'https://github.com/operaads/IronSourceOperaSDKAdapter.git', :tag => '2.16.1.1'
 ```
 
 Then run `pod install` (or `pod update OpAdxSdk IronSourceOperaSDKAdapter` if already installed).
@@ -37,12 +37,12 @@ Then run `pod install` (or `pod update OpAdxSdk IronSourceOperaSDKAdapter` if al
 Notes:
 
 - **`OpAdxSdk` must be declared explicitly as a git reference in your Podfile.** The adapter podspec depends on `OpAdxSdk 2.16.1`, which is not on Trunk; declaring only the adapter makes `pod install` fail with `None of your spec sources contain a spec satisfying the dependency: OpAdxSdk (= 2.16.1)`.
-- The two tags must match: adapter `2.16.1.0` requires OpAdxSdk `2.16.1` (the first three components of the adapter version are the required OpAdxSdk version).
+- The two tags must match: adapter `2.16.1.x` requires OpAdxSdk `2.16.1` (the first three components of the adapter version are the required OpAdxSdk version).
 - Git references **do not support version ranges such as `~>`**; update both `:tag` values manually when upgrading.
 
 ### Going forward: moving to Swift Package Manager
 
-As the CocoaPods ecosystem no longer receives updates, Opera Ads iOS SDK is gradually moving to **Swift Package Manager**. **This adapter supports SPM since `2.16.1.0`** (SPM version `2.16.100`; see the mapping in [Installation > Swift Package Manager](#swift-package-manager-recommended) below). New integrations, and projects that can migrate, are recommended to use SPM; the CocoaPods git reference approach remains maintained during the transition.
+As the CocoaPods ecosystem no longer receives updates, Opera Ads iOS SDK is gradually moving to **Swift Package Manager**. **This adapter supports SPM since `2.16.1.1`** (SPM version `2.16.101`; see the mapping in [Installation > Swift Package Manager](#swift-package-manager-recommended) below). New integrations, and projects that can migrate, are recommended to use SPM; the CocoaPods git reference approach remains maintained during the transition.
 
 
 ## Overview
@@ -66,7 +66,7 @@ IronSourceOperaSDKAdapter is a custom mediation adapter that enables seamless in
 
 ### Swift Package Manager (Recommended)
 
-Swift Package Manager is supported since `2.16.1.0`.
+Swift Package Manager is supported since `2.16.1.1` (SPM version `2.16.101`).
 
 #### Version mapping
 
@@ -74,8 +74,8 @@ SPM only supports three-part semantic versions (`x.y.z`), while the adapter keep
 
 | Adapter version (CocoaPods tag) | SPM version (SPM tag) | Required OpAdxSdk |
 |---|---|---|
-| `2.16.1.0` | `2.16.100` | `2.16.1` |
-| `2.16.1.1` (example) | `2.16.101` | `2.16.1` |
+| `2.16.1.1` (current) | `2.16.101` | `2.16.1` |
+| `2.16.1.2` (example) | `2.16.102` | `2.16.1` |
 | `2.17.0.0` (example) | `2.17.0` | `2.17.0` |
 
 Both tags point to the same xcframework; SPM simply ignores the four-part tags.
@@ -87,7 +87,7 @@ Both tags point to the same xcframework; SPM simply ignores the four-part tags.
    ```
    https://github.com/operaads/IronSourceOperaSDKAdapter
    ```
-3. Set Dependency Rule to **Exact Version** and enter `2.16.100`
+3. Set Dependency Rule to **Exact Version** and enter `2.16.101`
 4. Add `IronSourceOperaSDKAdapter` to your app target. `OpAdxSdk` (pinned to `2.16.1`) and the LevelPlay SDK (`UnityMediationSDK`) are pulled in automatically as dependencies — **no need to add them separately**
 5. Add **`-ObjC`** to your app target's **Build Settings > Other Linker Flags** (required)
 
@@ -95,7 +95,7 @@ Both tags point to the same xcframework; SPM simply ignores the four-part tags.
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/operaads/IronSourceOperaSDKAdapter", exact: "2.16.100")
+    .package(url: "https://github.com/operaads/IronSourceOperaSDKAdapter", exact: "2.16.101")
 ],
 targets: [
     .target(
@@ -126,7 +126,7 @@ pod 'IronSourceSDK', '>= 9.3.0.0'
 pod 'OpAdxSdk', :git => 'https://github.com/operaads/iOS-sdk.git', :tag => '2.16.1'
 
 # Opera Ads LevelPlay Adapter
-pod 'IronSourceOperaSDKAdapter', :git => 'https://github.com/operaads/IronSourceOperaSDKAdapter.git', :tag => '2.16.1.0'
+pod 'IronSourceOperaSDKAdapter', :git => 'https://github.com/operaads/IronSourceOperaSDKAdapter.git', :tag => '2.16.1.1'
 ```
 
 Then run:
@@ -208,10 +208,13 @@ On the **Ad Units** page, add Opera Ads as an ad source:
 
 ## Version History
 
+### 2.16.1.1 (2026-12-14)
+- Fixed a compile error when doing `import OpAdxAdapterUnity` in Swift (the module interface's `IronSource.ISxxx` conflicted with the `IronSource` class inside the IronSource module). Normal integrations don't import the adapter and were not affected
+- Added Swift Package Manager support; SPM version is `2.16.101`
+
 ### 2.16.1.0 (2026-12-14)
 - Upgraded OpAdxSdk dependency to 2.16.1
 - CocoaPods Trunk is read-only; CocoaPods integration now uses git references (see "Important" at the top)
-- Added Swift Package Manager support; SPM version is `2.16.100`
 
 ### 2.16.0.0 (2026-11-26)
 - Upgraded OpAdxSdk dependency to 2.16.0

@@ -29,7 +29,7 @@ CocoaPods 官方公共仓库 **Trunk 已于 2026-12-02 起永久转为只读**�
 
 # 改动后（从 GitHub 获取）：
 pod 'OpAdxSdk', :git => 'https://github.com/operaads/iOS-sdk.git', :tag => '2.16.1'
-pod 'IronSourceOperaSDKAdapter', :git => 'https://github.com/operaads/IronSourceOperaSDKAdapter.git', :tag => '2.16.1.0'
+pod 'IronSourceOperaSDKAdapter', :git => 'https://github.com/operaads/IronSourceOperaSDKAdapter.git', :tag => '2.16.1.1'
 ```
 
 然后执行 `pod install`（如果之前安装过，可执行 `pod update OpAdxSdk IronSourceOperaSDKAdapter`）。
@@ -37,12 +37,12 @@ pod 'IronSourceOperaSDKAdapter', :git => 'https://github.com/operaads/IronSource
 注意事项：
 
 - **`OpAdxSdk` 必须在 Podfile 中显式以 git 方式声明**。适配器的 podspec 依赖 `OpAdxSdk 2.16.1`，而该版本不在 Trunk 上；如果只写适配器一行，`pod install` 会报 `None of your spec sources contain a spec satisfying the dependency: OpAdxSdk (= 2.16.1)`。
-- 两个 tag 需要配套：适配器 `2.16.1.0` 对应 OpAdxSdk `2.16.1`（适配器版本号的前三位即为所需的 OpAdxSdk 版本）。
+- 两个 tag 需要配套：适配器 `2.16.1.x` 对应 OpAdxSdk `2.16.1`（适配器版本号的前三位即为所需的 OpAdxSdk 版本）。
 - git 引用**不支持 `~>` 等版本范围**，每次升级需手动修改两处 `:tag`。
 
 ### 未来方向：转向 Swift Package Manager
 
-由于 CocoaPods 生态已停止更新，Opera Ads iOS SDK 整体将逐步转向 **Swift Package Manager**。**自 `2.16.1.0` 起，本适配器已支持 SPM**（SPM 版本号为 `2.16.100`，对应规则见下方[安装 > Swift Package Manager](#swift-package-manager推荐)）。推荐新接入以及有条件迁移的项目直接使用 SPM；CocoaPods git 引用方式在过渡期内继续维护。
+由于 CocoaPods 生态已停止更新，Opera Ads iOS SDK 整体将逐步转向 **Swift Package Manager**。**自 `2.16.1.1` 起，本适配器已支持 SPM**（SPM 版本号为 `2.16.101`，对应规则见下方[安装 > Swift Package Manager](#swift-package-manager推荐)）。推荐新接入以及有条件迁移的项目直接使用 SPM；CocoaPods git 引用方式在过渡期内继续维护。
 
 
 ## 概述
@@ -66,7 +66,7 @@ IronSourceOperaSDKAdapter 是一个自定义聚合适配器，使 Opera Advertis
 
 ### Swift Package Manager（推荐）
 
-自 `2.16.1.0` 起支持 Swift Package Manager。
+自 `2.16.1.1` 起支持 Swift Package Manager（SPM 版本号 `2.16.101`）。
 
 #### 版本号对应关系
 
@@ -74,8 +74,8 @@ SPM 只支持三段式语义化版本（`x.y.z`），而适配器沿用四段式
 
 | 适配器版本（CocoaPods tag） | SPM 版本（SPM tag） | 依赖的 OpAdxSdk |
 |---|---|---|
-| `2.16.1.0` | `2.16.100` | `2.16.1` |
-| `2.16.1.1`（示例） | `2.16.101` | `2.16.1` |
+| `2.16.1.1`（当前） | `2.16.101` | `2.16.1` |
+| `2.16.1.2`（示例） | `2.16.102` | `2.16.1` |
 | `2.17.0.0`（示例） | `2.17.0` | `2.17.0` |
 
 两种 tag 指向同一份 xcframework，只是写法不同；SPM 会自动忽略四段式 tag。
@@ -87,7 +87,7 @@ SPM 只支持三段式语义化版本（`x.y.z`），而适配器沿用四段式
    ```
    https://github.com/operaads/IronSourceOperaSDKAdapter
    ```
-3. Dependency Rule 选择 **Exact Version**，填入 `2.16.100`
+3. Dependency Rule 选择 **Exact Version**，填入 `2.16.101`
 4. 将 `IronSourceOperaSDKAdapter` 添加到 App target。`OpAdxSdk`（精确为 `2.16.1`）和 LevelPlay SDK（`UnityMediationSDK`）会作为依赖自动引入，**无需单独添加**
 5. 在 App target 的 **Build Settings > Other Linker Flags** 中添加 **`-ObjC`**（必需）
 
@@ -95,7 +95,7 @@ SPM 只支持三段式语义化版本（`x.y.z`），而适配器沿用四段式
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/operaads/IronSourceOperaSDKAdapter", exact: "2.16.100")
+    .package(url: "https://github.com/operaads/IronSourceOperaSDKAdapter", exact: "2.16.101")
 ],
 targets: [
     .target(
@@ -126,7 +126,7 @@ pod 'IronSourceSDK', '>= 9.3.0.0'
 pod 'OpAdxSdk', :git => 'https://github.com/operaads/iOS-sdk.git', :tag => '2.16.1'
 
 # Opera Ads LevelPlay 适配器
-pod 'IronSourceOperaSDKAdapter', :git => 'https://github.com/operaads/IronSourceOperaSDKAdapter.git', :tag => '2.16.1.0'
+pod 'IronSourceOperaSDKAdapter', :git => 'https://github.com/operaads/IronSourceOperaSDKAdapter.git', :tag => '2.16.1.1'
 ```
 
 然后运行：
@@ -208,10 +208,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 ## 版本历史
 
+### 2.16.1.1 (2026-12-14)
+- 修复在 Swift 中 `import OpAdxAdapterUnity` 时编译失败的问题（接口文件中的 `IronSource.ISxxx` 与 IronSource 模块内的同名类 `IronSource` 冲突）。正常接入不需要 import 适配器，不受此问题影响
+- 新增 Swift Package Manager 支持，SPM 版本号为 `2.16.101`
+
 ### 2.16.1.0 (2026-12-14)
 - 升级依赖 OpAdxSdk 至 2.16.1
 - CocoaPods Trunk 已只读，CocoaPods 集成改为 git 引用方式（见文档顶部“重要通知”）
-- 新增 Swift Package Manager 支持，SPM 版本号为 `2.16.100`
 
 ### 2.16.0.0 (2026-11-26)
 - 升级依赖 OpAdxSdk 至 2.16.0
