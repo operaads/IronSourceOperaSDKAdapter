@@ -7,8 +7,8 @@ target 'LevelPlayDemo' do
   pod 'IronSourceSDK'
 
   # Opera Ads SDK + LevelPlay Adapter
-  pod 'OpAdxSdk', '2.16.0'
-  pod 'IronSourceOperaSDKAdapter', '2.16.0.0'
+  pod 'OpAdxSdk', :git => 'https://github.com/operaads/iOS-sdk.git', :tag => '2.16.1'
+  pod 'IronSourceOperaSDKAdapter', :git => 'https://github.com/operaads/IronSourceOperaSDKAdapter.git', :tag => '2.16.1.0'
 
   target 'LevelPlayDemoTests' do
     inherit! :search_paths
