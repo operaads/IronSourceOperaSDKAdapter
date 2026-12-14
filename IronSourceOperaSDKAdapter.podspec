@@ -1,7 +1,7 @@
 Pod::Spec.new do |spec|
   # ――― 基本信息 ―――――――――――――――――――――――――――――――――――――――――――――――――――――――――― #
   spec.name         = "IronSourceOperaSDKAdapter"
-  spec.version      = "2.16.1.0"
+  spec.version      = "2.16.1.1"
   spec.summary      = "Opera Ads Custom Adapter for IronSource (Unity LevelPlay) Mediation Platform."
   spec.description  = <<-DESC
     IronSourceOperaSDKAdapter is a custom mediation adapter that enables the integration of
